@@ -1,0 +1,762 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* =================================
+   GLOBAL SETTINGS
+================================= */
+
+:root {
+    --bg: #080808;
+    --card: #111111;
+    --white: #ffffff;
+    --muted: #888888;
+    --border: rgba(255,255,255,0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+}
+
+
+/* =================================
+   RAIN BACKGROUND
+================================= */
+
+.rain {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.16;
+
+    background-image:
+        repeating-linear-gradient(
+            105deg,
+            transparent 0 90px,
+            rgba(255,255,255,0.20) 91px,
+            transparent 92px
+        );
+
+    background-size: 180px 300px;
+
+    animation: rainfall 2s linear infinite;
+}
+
+@keyframes rainfall {
+    from {
+        background-position: 0 -300px;
+    }
+
+    to {
+        background-position: -80px 300px;
+    }
+}
+
+
+/* =================================
+   NAVIGATION
+================================= */
+
+.navbar {
+    width: min(92%, 1100px);
+    margin: 20px auto 0;
+    padding: 15px 22px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(17,17,17,0.88);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    backdrop-filter: blur(14px);
+}
+
+.logo {
+    color: white;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #777777;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #999999;
+    text-decoration: none;
+    font-size: 12px;
+    transition: 0.25s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.hero {
+    min-height: 590px;
+    padding: 80px 20px 90px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+/* =================================
+   PROFILE PICTURE - 4:4
+================================= */
+
+.profile-frame {
+    width: 160px;
+    aspect-ratio: 1 / 1;
+
+    padding: 5px;
+    margin: 0 auto 25px;
+
+    background: #151515;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 12px 45px rgba(0,0,0,0.5),
+        0 0 25px rgba(255,255,255,0.04);
+
+    animation: photoEnter 0.8s ease both;
+}
+
+.profile-frame img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 35%;
+
+    border-radius: 17px;
+}
+
+@keyframes photoEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =================================
+   STATUS
+================================= */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 10px 15px;
+
+    color: #aaaaaa;
+    background: #111111;
+
+    border: 1px solid var(--border);
+    border-radius: 50px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+
+    background: white;
+    border-radius: 50%;
+
+    box-shadow: 0 0 10px white;
+}
+
+
+/* =================================
+   ANIMATED NAME
+================================= */
+
+.hero h1 {
+    margin-top: 25px;
+
+    font-size: clamp(43px, 8vw, 82px);
+    font-weight: 900;
+    letter-spacing: -5px;
+}
+
+.animated-name span {
+    display: inline-block;
+
+    color: #999999;
+
+    animation:
+        nameReveal 1.2s ease both,
+        nameGlow 4s ease-in-out 1.2s infinite;
+}
+
+@keyframes nameReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes nameGlow {
+    0%, 100% {
+        color: #888888;
+        text-shadow: none;
+    }
+
+    50% {
+        color: #ffffff;
+        text-shadow: 0 0 25px rgba(255,255,255,0.3);
+    }
+}
+
+
+/* =================================
+   HERO DESCRIPTION
+================================= */
+
+.hero-description {
+    max-width: 410px;
+
+    margin: 18px 0 26px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* =================================
+   PRIMARY BUTTON
+================================= */
+
+.primary-btn {
+    display: inline-block;
+
+    padding: 14px 21px;
+
+    background: white;
+    color: black;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: 0.25s;
+}
+
+.primary-btn:hover {
+    background: #cccccc;
+    transform: translateY(-3px);
+}
+
+
+/* =================================
+   SCROLL INDICATOR
+================================= */
+
+.scroll-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 55px;
+
+    color: #666666;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.scroll-indicator span {
+    font-size: 17px;
+    animation: scrollDown 1.5s ease-in-out infinite;
+}
+
+@keyframes scrollDown {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+
+/* =================================
+   SOCIAL SECTION
+================================= */
+
+.social-section {
+    width: min(92%, 1100px);
+
+    margin: 0 auto;
+    padding: 42px;
+
+    background: rgba(15,15,15,0.94);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    backdrop-filter: blur(12px);
+}
+
+.eyebrow {
+    color: #777777;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.section-heading h2,
+.about h2 {
+    margin-top: 13px;
+
+    font-size: clamp(30px, 5vw, 42px);
+    letter-spacing: -2px;
+}
+
+.section-heading h2 span,
+.about h2 span {
+    color: #777777;
+}
+
+.section-heading p {
+    margin-top: 10px;
+
+    color: #888888;
+    font-size: 12px;
+}
+
+
+/* =================================
+   SOCIAL GRID
+================================= */
+
+.social-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 13px;
+    margin-top: 30px;
+}
+
+
+/* =================================
+   SOCIAL CARDS
+================================= */
+
+.social-card {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 18px 15px;
+
+    position: relative;
+
+    color: white;
+    text-decoration: none;
+
+    background: #111111;
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    transition: 0.25s;
+}
+
+.social-card:hover {
+    color: black;
+
+    background: white;
+    border-color: white;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 30px rgba(255,255,255,0.06);
+}
+
+
+/* =================================
+   SOCIAL ICONS
+================================= */
+
+.icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+
+    display: grid;
+    place-items: center;
+
+    background: #222222;
+
+    border-radius: 11px;
+
+    transition: 0.25s;
+}
+
+.icon svg {
+    width: 21px;
+    height: 21px;
+
+    fill: white;
+}
+
+.social-card:hover .icon {
+    background: #eeeeee;
+}
+
+.social-card:hover .icon svg {
+    fill: #111111;
+}
+
+
+/* =================================
+   SOCIAL TEXT
+================================= */
+
+.social-info {
+    min-width: 0;
+}
+
+.social-info h3 {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.social-info p {
+    margin-top: 5px;
+
+    color: #777777;
+    font-size: 10px;
+}
+
+
+/* =================================
+   SOCIAL ARROW
+================================= */
+
+.arrow {
+    margin-left: auto;
+    align-self: flex-start;
+
+    color: #777777;
+    font-size: 15px;
+
+    transition: 0.25s;
+}
+
+.social-card:hover .arrow {
+    color: black;
+}
+
+
+/* =================================
+   ABOUT SECTION
+================================= */
+
+.about {
+    width: min(92%, 650px);
+
+    margin: 75px auto;
+    padding: 48px 24px;
+
+    text-align: center;
+
+    background: rgba(17,17,17,0.92);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    backdrop-filter: blur(12px);
+}
+
+.about p {
+    max-width: 400px;
+
+    margin: 16px auto 0;
+
+    color: #888888;
+
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    width: min(92%, 1100px);
+
+    margin: 0 auto 20px;
+    padding: 22px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #111111;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+footer p {
+    color: #777777;
+    font-size: 10px;
+}
+
+.back-top {
+    color: #999999;
+
+    font-size: 10px;
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+.back-top:hover {
+    color: white;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 800px) {
+
+    .social-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .social-section {
+        padding: 32px;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 500px) {
+
+    .navbar {
+        width: 94%;
+        margin-top: 12px;
+        padding: 13px 14px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    nav {
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 530px;
+        padding: 65px 18px;
+    }
+
+    .profile-frame {
+        width: 135px;
+        border-radius: 19px;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 10vw, 52px);
+        letter-spacing: -3px;
+    }
+
+    .hero-description {
+        max-width: 310px;
+        font-size: 12px;
+    }
+
+    .scroll-indicator {
+        margin-top: 40px;
+    }
+
+    .social-section {
+        width: 94%;
+        padding: 25px 16px;
+        border-radius: 16px;
+    }
+
+    .social-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        margin-top: 23px;
+    }
+
+    .social-card {
+        min-height: 88px;
+
+        padding: 12px 9px;
+        gap: 8px;
+
+        border-radius: 11px;
+    }
+
+    .icon {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+
+        border-radius: 9px;
+    }
+
+    .icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .social-info h3 {
+        font-size: 11px;
+    }
+
+    .social-info p {
+        font-size: 9px;
+    }
+
+    .arrow {
+        font-size: 12px;
+    }
+
+    .about {
+        margin: 52px auto;
+        padding: 38px 18px;
+    }
+
+    footer {
+        width: 94%;
+
+        padding: 19px 12px;
+
+        flex-direction: column;
+        gap: 12px;
+
+        text-align: center;
+    }
+
+    footer p {
+        font-size: 9px;
+    }
+
+}
+
+
+/* =================================
+   VERY SMALL PHONES
+================================= */
+
+@media (max-width: 350px) {
+
+    nav {
+        gap: 9px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    .social-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .social-card {
+        padding: 15px;
+    }
+
+}
+
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
